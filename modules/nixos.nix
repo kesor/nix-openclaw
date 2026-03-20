@@ -632,6 +632,7 @@ in
         User = cfg.user;
         Group = cfg.group;
         ExecStart = gitTrackScript;
+        Environment = [ "GIT_DIR=${cfg.dataDir}/backup.git" ];
         ProtectSystem = "strict";
         ProtectHome = true;
         PrivateTmp = true;
