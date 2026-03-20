@@ -239,6 +239,7 @@ in
       Service = {
         Type = "oneshot";
         ExecStart = toString gitTrackScript;
+        Environment = [ "GIT_DIR=${cfg.dataDir}/backup.git" ];
       };
     };
     systemd.user.timers.openclaw-git-track = lib.mkIf cfg.gitTracking.enable {
